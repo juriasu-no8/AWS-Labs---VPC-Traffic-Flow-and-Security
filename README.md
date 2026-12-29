@@ -5,8 +5,18 @@
 **Project Link:** [View Project](http://learn.nextwork.org/projects/aws-networks-security)
 
 **Author:** Julius Jaramillo  
-**Email:** jhulz.727@gmail.com
+**Email:** juliusjaramillo08@gmail.com
 
+---
+# Executive Summary
+
+A cloud network needs clear rules for where traffic can go and who can reach each system. Without them, internal systems can be exposed or services can stop working. This training project built those controls for a network in Amazon Web Services (AWS).
+
+I created a public subnet by adding a route to the internet, then set up two layers of protection: a security group for individual resources and a network access control list (ACL) for the whole subnet. I also used the command line to create a second network in another region, and a central dashboard to view resources across all regions.
+
+This lab covered setup, and I tested live connections later in the series. For a live system, I would allow only the traffic each service needs and regularly check every region for unused or unapproved resources.
+
+Tools: AWS VPC, route tables, internet gateway, security groups, network ACLs, AWS CLI, EC2 Global View
 ---
 
 ## VPC Traffic Flow and Security
@@ -152,5 +162,11 @@ I would use EC2 Global View whenever I need a centralized overview of all my AWS
 ![Image](http://learn.nextwork.org/amused_brown_quiet_lemon/uploads/aws-networks-security_b03ea6162)
 
 ---
+# Conclusion
 
+This project showed me that routing and security answer different questions. The route table decides where traffic can go, while the security group and network ACL decide whether it's allowed. An internet gateway alone doesn't make a subnet public. It also needs a route to that gateway.
+
+I also learned why visibility matters. Resources created in another region are easy to forget, and a forgotten resource can add cost or give an attacker something nobody is watching. Viewing all regions in one place makes those gaps easier to find.
+
+My next step would be to define the network as code using CloudFormation or Terraform. This would make the setup repeatable, allow changes to be reviewed before they're applied, and make unexpected changes easier to detect.
 ---
